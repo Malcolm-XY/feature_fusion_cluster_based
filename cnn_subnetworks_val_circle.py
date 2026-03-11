@@ -401,13 +401,16 @@ def normal_evaluation_framework():
     selection_rate_list = [1.0, 0.75, 0.5, 0.3, 0.2, 0.1, 0.05]
     for selection_rate in selection_rate_list:
         #-----------------------------------------------------------------------
-        # # original functional connectivity networks
-        # # feature
-        # feature = 'pcc'
-        # cnn_subnetworks_evaluation_circle_original_cm(selection_rate=selection_rate, feature_cm=feature, 
-        #                                               subject_range=range(6,16), experiment_range=range(1,4), 
-        #                                               subnetworks_extract='read', subnetworks_exrtact_basis=range(1,6),
-        #                                               save=True)
+        # original functional connectivity networks
+        cnn_subnetworks_evaluation_circle_original_cm(selection_rate=selection_rate, feature_cm='pcc', 
+                                                      subject_range=range(6,16), experiment_range=range(1,4), 
+                                                      subnetworks_extract='read', subnetworks_exrtact_basis=range(1,6),
+                                                      save=True)
+        
+        cnn_subnetworks_evaluation_circle_original_cm(selection_rate=selection_rate, feature_cm='plv', 
+                                                      subject_range=range(6,16), experiment_range=range(1,4), 
+                                                      subnetworks_extract='read', subnetworks_exrtact_basis=range(1,6),
+                                                      save=True)
         
         # ----------------------------------------------------------------------
         cnn_subnetworks_evaluation_circle_feature_fussion(feature_basis='plv', feature_modifier='pcc', 
